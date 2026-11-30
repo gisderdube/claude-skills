@@ -1,0 +1,4 @@
+config.md
+collected.tsv
+.DS_Store
+__pycache__/
