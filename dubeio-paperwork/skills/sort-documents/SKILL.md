@@ -1,17 +1,19 @@
 ---
-name: rename-scans
-description: Read every PDF in a scan input folder, derive a document date and a short descriptive name from the first page, propose filenames in the form YYYY-MM-DD_<name>.pdf and a destination folder, then rename and optionally move the files the user selects. Activate on the slash trigger "/rename-scans" or when the user asks to rename, sort, file, or move scanned PDFs.
+name: sort-documents
+description: Read every PDF in an input folder (scans, downloads, collected email attachments), derive a document date and a short descriptive name from the first page, propose filenames in the form YYYY-MM-DD_<name>.pdf and a destination folder, then rename and optionally move the files the user selects. Activate on the slash trigger "/sort-documents" or when the user asks to sort, rename, file, or move PDF documents or scans.
 ---
 
-# Rename Scans
+# Sort Documents
 
 ## Config
 
-The user's settings live in `config.md` in the same folder as this file. If that file does not exist, run **First-run setup** before anything else. If the user asks to reconfigure, run the setup again and overwrite it.
+`<data folder>` is where this skill keeps the files it writes. It is `${CLAUDE_PLUGIN_DATA}/sort-documents`: a subfolder of the plugin's persistent data folder, which survives plugin updates and is shared with the plugin's other skills. If that does not start with an absolute path, the skill was copied into a skills folder instead of installed as a plugin, and `<data folder>` is the folder this file is in. Never write these files into the skill folder of a plugin install: that folder is replaced on every update.
+
+The user's settings live in `<data folder>/config.md`. If that file does not exist, run **First-run setup** before anything else. If the user asks to reconfigure, run the setup again and overwrite it.
 
 `config.md` holds:
 
-- **Input folder**: where new scans arrive.
+- **Input folder**: where new documents arrive.
 - **Roots**: one or more named destination roots (for example `private` and `business`), each an absolute path.
 - **Destinations**: a table of category → folder, in priority order, ending with a catch-all row.
 - **Notes**: any user-specific rules (exceptions, sender short forms, preferred language).
@@ -19,9 +21,10 @@ The user's settings live in `config.md` in the same folder as this file. If that
 Fixed settings:
 
 - Filename pattern: `YYYY-MM-DD_<name>.pdf`
-- Processed marker: extended attribute `user.rename-scans` (value: ISO date of the rename). It means "the name is final", not "the file has been moved".
-  - macOS: `xattr -p user.rename-scans <file>` / `xattr -w user.rename-scans <value> <file>`
-  - Linux: `getfattr -n user.rename-scans <file>` / `setfattr -n user.rename-scans -v <value> <file>`
+- Processed marker: extended attribute `user.sort-documents` (value: ISO date of the rename). It means "the name is final", not "the file has been moved".
+  - macOS: `xattr -p user.sort-documents <file>` / `xattr -w user.sort-documents <value> <file>`
+  - Linux: `getfattr -n user.sort-documents <file>` / `setfattr -n user.sort-documents -v <value> <file>`
+  - This skill used to be called `rename-scans`. When reading, a file that carries `user.rename-scans` counts as marked too. When writing, only set `user.sort-documents`.
 
 ## First-run setup
 

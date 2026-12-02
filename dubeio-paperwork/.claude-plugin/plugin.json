@@ -1,0 +1,13 @@
+{
+  "name": "dubeio-paperwork",
+  "description": "Collect the PDF documents that arrive in Gmail, then rename and file them, together with your scans, into a consistently named archive.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lukas Gisder-Dubé",
+    "url": "https://github.com/gisderdube"
+  },
+  "homepage": "https://github.com/gisderdube/claude-skills",
+  "repository": "https://github.com/gisderdube/claude-skills",
+  "license": "MIT",
+  "keywords": ["pdf", "gmail", "documents", "invoices", "scans", "filing"]
+}
